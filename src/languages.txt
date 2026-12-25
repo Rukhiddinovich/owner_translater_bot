@@ -1,0 +1,151 @@
+acf     Creole French (Saint Lucian)
+af      Afrikaans
+aig     Creole English (Antigua and Barbuda)
+am      Amxar
+ar      Arab
+az      Ozarbayjon
+bah     Creole English (Bahamas)
+be      Belarus
+bem     Bemba
+bg      Bolgar
+bi      Bislama
+bjs     Bajan
+bn      Bengal
+bo      Tibetan
+br      Breton
+bs      Bosniya
+ca      Katalan
+ceb     Cebuano
+ch      Chamorro
+ckb     Kurdish Sorani
+cop     Coptic
+crs     Creole French (Seselwa)
+cs      Chex
+cy      Welsh
+da      Daniya
+de      Nemis
+de-CH   Shveysariya nemis
+dv      Maldivian
+dz      Dzongkha
+el      Yunon
+en      Ingliz
+eo      Esperanto
+es      Ispan
+et      Eston
+eu      Bask
+fa      Fors
+fi      Fin
+fn      Fanagalo
+fo      Faroese
+fr      Fransuz
+ga      Irish Gaelic
+gcl     Creole English (Grenadian)
+gd      Scots Gaelic
+gl      Galician
+grc     Greek (Classical)
+gu      Gujarati
+gv      Manx Gaelic
+gyn     Creole English (Guyanese)
+ha      Hausa
+haw     Hawaiian
+he      Ibroniy
+hi      Hind
+hr      Xorvat
+ht      Creole French (Haitian)
+hu      Venger
+hy      Arman
+id      Indonez
+is      Island
+it      Italyan
+ja      Yapon
+jam     Creole English (Jamaican)
+jv      Javanese
+ka      Gruzin
+kab     Kabylian
+kea     Kabuverdianu
+kk      Qozoq
+kl      Inuktitut (Greenlandic)
+km      Khmer
+kn      Kannada
+ko      Koreys
+ku      Kurd
+ky      Qirg‘iz
+la      Lotin
+lb      Luxembourgish
+lo      Lao
+lt      Litva
+lv      Latish
+men     Mende
+mfe     Morisyen
+mg      Malagasy
+mh      Marshallese
+mi      Maori
+mk      Makedon
+mn      Mo‘g‘ul
+ms      Malay
+mt      Maltese
+my      Birma
+ne      Nepal
+niu     Niuean
+nl      Niderland
+no      Norveg
+ny      Nyanja
+pa      Panjabi
+pap     Papiamentu
+pau     Palauan
+pis     Pijin
+pl      Polyak
+pot     Potawatomi
+pov     Creole Portuguese (Upper Guinea)
+ppk     Uma
+ps      Pashto
+pt      Portugal
+qu      Quechua
+rm      Balkan Gipsy
+rn      Kirundi
+ro      Rumin
+ru      Rus
+rw      Kinyarwanda
+sg      Sango
+si      Sinhala
+sk      Slovak
+sl      Sloven
+sm      Samoan
+sn      Shona
+so      Somali
+sq      Alban
+sr      Serb
+srn     Sranan Tongo
+st      Sotho, Southern
+sv      Shved
+svc     Creole English (Vincentian)
+sw      Swahili
+syc     Syriac (Aramaic)
+ta      Tamil
+te      Telugu
+tet     Tetum
+tg      Tojik
+th      Tay
+ti      Tigrinya
+tk      Turkman
+tkl     Tokelauan
+tl      Tagalog
+tmh     Tamashek (Tuareg)
+tn      Tswana
+to      Tongan
+tpi     Tok Pisin
+tr      Turk
+tvl     Tuvaluan
+uk      Ukrain
+ur      Urdu
+uz      O‘zbek
+vi      Vyetnam
+vic     Creole English (Virgin Islands)
+wls     Wallisian
+wo      Wolof
+xh      Xhosa
+yi      Yiddish
+zdj     Comorian (Ngazidja)
+zh-CN   Xitoy (soddalashtirilgan)
+zh-TW   Xitoy (an’anaviy)
+zu      Zulu
