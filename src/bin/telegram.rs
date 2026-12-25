@@ -5,19 +5,12 @@ use std::env;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use first_rust_project::{Direction, LANGUAGES, client, translate};
+use first_rust_project::telegram::{chat_reply, inline_input};
+use first_rust_project::{Direction, client, translate};
 use serde::Deserialize;
 use serde::de::{DeserializeOwned, IgnoredAny};
 use serde_json::json;
 use ureq::Agent;
-
-const HELP: &str = "Tarjima qilish uchun matn yuboring. Matn MyMemory xizmatiga yuboriladi.\n\
-    /lang ru — tilni aniqlab, ruschaga tarjima qilish\n\
-    /lang uz ru — o‘zbekchadan ruschaga tarjima qilish\n\
-    /langs — barcha til kodlari\n\
-    /uz — o‘zbekchadan inglizchaga\n\
-    /en — inglizchadan o‘zbekchaga\n\n\
-    Boshqa shaxsiy chatda @OwnerTranslatorBot ru: Salom deb yozing va tarjimani tanlang.";
 
 // Telegram javobidan faqat ishlatiladigan maydonlarni o‘qiymiz.
 #[derive(Deserialize)]
@@ -74,48 +67,15 @@ fn reply(client: &Agent, chats: &mut HashMap<i64, Direction>, message: &Message)
     let text = message.text.as_deref().unwrap_or_default().trim();
     let direction = chats.entry(message.chat.id).or_default();
 
-    if let Some(choice) = Direction::from_command(text) {
-        return Some(match choice {
-            Ok(next) => {
-                *direction = next;
-                let (from, to) = direction.codes();
-                format!("Tarjima yo‘nalishi {from} → {to}. Matn yuboring.")
-            }
-            Err(error) => error.to_owned(),
-        });
-    }
-
-    let answer = match text.split_whitespace().next() {
-        Some("/start" | "/help") => {
-            let (from, to) = direction.codes();
-            format!("Hozirgi yo‘nalish {from} → {to}\n\n{HELP}")
-        }
-        Some("/langs") => LANGUAGES.to_owned(),
-        Some(command) if command.starts_with('/') => "Buyruqlar uchun /help yozing.".into(),
-        None => "Iltimos, tarjima qilish uchun matn yuboring.".into(),
-        _ => match translate(client, direction, text) {
-            Ok(result) | Err(result) => result,
-        },
-    };
-    Some(answer)
-}
-
-// Telegram bot nomidan keyingi matnni yuboradi. Masalan, "ru: Salom".
-fn inline_input(query: &InlineQuery) -> Option<(Direction, &str)> {
-    if !matches!(query.chat_type.as_deref(), Some("private" | "sender")) {
-        return None;
-    }
-    let (pair, text) = query.query.split_once(':')?;
-    let text = text.trim();
-    if text.is_empty() {
-        return None;
-    }
-    Some((Direction::parse(pair).ok()?, text))
+    Some(
+        chat_reply(direction, text)
+            .unwrap_or_else(|| translate(client, direction, text).unwrap_or_else(|error| error)),
+    )
 }
 
 fn answer_inline(client: &Agent, base: &str, query: &InlineQuery) -> Result<(), &'static str> {
     let mut results = Vec::new();
-    if let Some((direction, text)) = inline_input(query) {
+    if let Some((direction, text)) = inline_input(query.chat_type.as_deref(), &query.query) {
         match translate(client, &direction, text) {
             Ok(result) => {
                 let (from, to) = direction.codes();
@@ -294,7 +254,7 @@ mod tests {
                 query: input.into(),
                 chat_type: Some("private".into()),
             };
-            let (direction, text) = inline_input(&query).unwrap();
+            let (direction, text) = inline_input(query.chat_type.as_deref(), &query.query).unwrap();
             assert_eq!(direction.codes(), expected);
             assert_eq!(text, message);
         }
@@ -310,15 +270,15 @@ mod tests {
         };
         for input in ["", "ru", "ru: ", "uz uz: Salom"] {
             query.query = input.into();
-            assert!(inline_input(&query).is_none());
+            assert!(inline_input(query.chat_type.as_deref(), &query.query).is_none());
         }
         query.query = "uz ru: Salom".into();
         for kind in ["group", "supergroup", "channel"] {
             query.chat_type = Some(kind.into());
-            assert!(inline_input(&query).is_none());
+            assert!(inline_input(query.chat_type.as_deref(), &query.query).is_none());
         }
         query.chat_type = Some("sender".into());
-        assert!(inline_input(&query).is_some());
+        assert!(inline_input(query.chat_type.as_deref(), &query.query).is_some());
     }
 
     #[test]

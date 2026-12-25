@@ -4,7 +4,26 @@ Owner Translator — Rust’da yozilgan terminal va Telegram tarjimoni.
 
 Bot MyMemory qo‘llaydigan tillar orasida tarjima qiladi. Boshlang‘ich yo‘nalish o‘zbekchadan inglizchaga. Har bir satr alohida so‘rov. Tarjima uchun internet kerak. Bot matnni MyMemory xizmatiga yuboradi.
 
-## Telegram botni ulash
+## Netlify’da ishga tushirish
+
+Netlify’da Telegram xabarlarini `/.netlify/functions/telegram` webhook’i qabul qiladi. [netlify.toml](netlify.toml) yig‘ish va joylashtirish sozlamalarini belgilaydi. [Rust kodi](src/netlify.rs) WebAssembly’ga yig‘iladi. [Netlify Function](netlify/functions/telegram.mjs) til tanlovini Netlify Blobs’da saqlaydi va MyMemory’ga so‘rov yuboradi.
+
+1. Netlify’da GitHub’dagi `Rukhiddinovich/owner_translater_bot` loyihasining `main` tarmog‘ini tanlang. [Netlify qo‘llanmasi](https://docs.netlify.com/build/functions/overview/)
+2. Project configuration → Environment variables bo‘limida `TELEGRAM_BOT_TOKEN` qiymatini maxfiy o‘zgaruvchi sifatida kiriting. Tokenni Git’ga qo‘shmang. O‘zgaruvchi keyingi deployda qo‘llanadi. [Netlify muhit o‘zgaruvchilari](https://docs.netlify.com/build/functions/environment-variables/)
+3. Joylashtirish tugagach, terminalda quyidagi buyruqlarni bajaring. `https://example.netlify.app` o‘rniga loyihangizning haqiqiy manzilini yozing. Token so‘ralganda uni yashirin kiriting.
+
+```zsh
+(
+  cd /Users/Jamshid/StudioProjects/first_rust_project || exit 1
+  read -rs 'bot_token?BotFather tokenini kiriting: '
+  echo
+  TELEGRAM_BOT_TOKEN="$bot_token" npm run connect -- https://example.netlify.app
+)
+```
+
+Skript bot nomi va Netlify’ga yuborilgan sinov so‘rovini tekshiradi. Keyin Telegram’da webhook’ni yoqadi. Telegram’da `/help` bilan tekshiring. Webhook faol bo‘lganda mahalliy `getUpdates` ishlamaydi. [Telegram webhook](https://core.telegram.org/bots/api#setwebhook)
+
+## Telegram botni Mac’da ulash
 
 1. Telegram’da [@BotFather](https://t.me/BotFather) ga `/newbot` yuboring. Bot nomi va foydalanuvchi nomini tanlang. BotFather yuborgan tokenni nusxalang. [Telegram qo‘llanmasi](https://core.telegram.org/bots/tutorial#obtain-your-bot-token)
 2. Mac terminalida quyidagi buyruqlarni bajaring. Token so‘ralganda uni joylashtirib Enter bosing. Kiritilgan belgilar ekranda ko‘rinmaydi. Tokenni kodga yoki chatga yozmang.
@@ -84,7 +103,7 @@ MyMemory API kalitisiz ishlaydi. Bitta so‘rovga 500 UTF-8 baytgacha, anonim fo
 
 ## Kodni o‘qish tartibi
 
-1. [Cargo.toml](Cargo.toml) — paket nomi, Rust 2024 nashri va to‘rtta tashqi kutubxona.
+1. [Cargo.toml](Cargo.toml) — paket nomi, Rust 2024 nashri va platformaga mos kutubxonalar.
 2. [src/main.rs](src/main.rs) — terminaldagi suhbat va buyruqlar.
 3. [src/lib.rs](src/lib.rs) — til tanlash, HTTP so‘rovi, javobni o‘qish va testlar.
 4. [Cargo.lock](Cargo.lock) — Cargo tanlagan aniq versiyalar. Bu faylni Git’da saqlang. [.gitignore](.gitignore) yig‘ilgan `target/` katalogini Git’dan chiqaradi.
@@ -158,6 +177,7 @@ cd next_bot
 sed 's/first_rust_project/next_bot/g' ../first_rust_project/Cargo.toml > Cargo.toml
 sed 's/first_rust_project/next_bot/g' ../first_rust_project/src/main.rs > src/main.rs
 cp ../first_rust_project/src/lib.rs ../first_rust_project/src/languages.txt src/
+cp ../first_rust_project/src/telegram.rs ../first_rust_project/src/netlify.rs src/
 mkdir -p src/bin
 sed 's/first_rust_project/next_bot/g' ../first_rust_project/src/bin/telegram.rs > src/bin/telegram.rs
 cargo test

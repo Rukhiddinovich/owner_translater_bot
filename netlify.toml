@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["netlify/wasm/translator_bg.wasm"]
+
+[build.environment]
+  NODE_VERSION = "24"

@@ -1,0 +1,13 @@
+{
+  "name": "owner-translater-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash netlify/build.sh",
+    "test": "node --test netlify/test.mjs",
+    "connect": "node netlify/connect.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

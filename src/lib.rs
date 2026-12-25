@@ -1,11 +1,18 @@
 //! MyMemory orqali tanlangan til juftligi bo‘yicha tarjima qilish.
 
-use std::time::Duration;
-
 use serde::Deserialize;
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::Duration;
+#[cfg(not(target_arch = "wasm32"))]
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
+#[cfg(not(target_arch = "wasm32"))]
 use ureq::{Agent, Body};
 
+#[cfg(target_arch = "wasm32")]
+mod netlify;
+pub mod telegram;
+
+#[cfg(not(target_arch = "wasm32"))]
 const API_URL: &str = "https://api.mymemory.translated.net/get";
 const MAX_BYTES: usize = 500;
 
@@ -87,6 +94,7 @@ fn valid_code(code: &str) -> bool {
 }
 
 /// Bir marta yaratib, keyingi so‘rovlarda ham shu mijozni ishlatamiz.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn client() -> Agent {
     let tls = TlsConfig::builder()
         .provider(TlsProvider::NativeTls)
@@ -100,8 +108,7 @@ pub fn client() -> Agent {
         .into()
 }
 
-/// Matnni MyMemory xizmatiga yuboradi va tarjima yoki xato xabarini qaytaradi.
-pub fn translate(client: &Agent, direction: &Direction, text: &str) -> Result<String, String> {
+fn checked_text(text: &str) -> Result<&str, String> {
     let text = text.trim();
     if text.is_empty() {
         return Err("Tarjima uchun matn yozing.".into());
@@ -114,6 +121,13 @@ pub fn translate(client: &Agent, direction: &Direction, text: &str) -> Result<St
         ));
     }
 
+    Ok(text)
+}
+
+/// Matnni MyMemory xizmatiga yuboradi va tarjima yoki xato xabarini qaytaradi.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn translate(client: &Agent, direction: &Direction, text: &str) -> Result<String, String> {
+    let text = checked_text(text)?;
     let mut response = client
         .get(API_URL)
         .query("q", text)
@@ -153,11 +167,16 @@ struct Translation {
     translated_text: Option<String>,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn read_translation(body: &mut Body) -> Result<String, String> {
     let response: ApiResponse = body
         .read_json()
         .map_err(|_| "MyMemory javobini o‘qib bo‘lmadi.".to_string())?;
 
+    translation_text(response)
+}
+
+fn translation_text(response: ApiResponse) -> Result<String, String> {
     if response.quota_finished == Some(true) {
         return Err("MyMemory kunlik limiti tugadi. Ertaga qayta urinib ko‘ring.".into());
     }
